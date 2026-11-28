@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- the 2017 "k." on pink #ff69a1, redrawn sharp from Vollkorn (Kaye, 2026-11-27) -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>/* "desktop view" on a phone (Kaye, 2026-11-27): lay the page out at desktop width; the choice is remembered */
+try { if (localStorage.getItem("view") === "desktop") { document.querySelector("meta[name=viewport]").content = "width=1280"; document.documentElement.classList.add("forced-desktop"); } } catch (e) {}</script>
+<title>Karlissa Ablay</title>
+<meta name="description" content="Karlissa Ablay: product leader, builder and designer. A cozy town where every shop is a project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700|Vollkorn:400,600,400i&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>/* loading cover (Kaye's pick, memory/design/loading_c.html option 3): show the blurred town for the time and season the
+   page will open at (same rules as town.js: Denver clock, ?time= / ?season=), before any script or art has loaded */
+try { const o = { timeZone: "America/Denver" }, d = new Date(), q = new URLSearchParams(location.search);
+  const h = +new Intl.DateTimeFormat("en-US", { ...o, hour: "numeric", hourCycle: "h23" }).format(d), m = +new Intl.DateTimeFormat("en-US", { ...o, month: "numeric" }).format(d);
+  const t = q.get("time") || (h >= 7 && h < 16 ? "day" : h >= 16 && h < 18 ? "dusk" : "night");
+  const se = q.get("season") || (m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter");
+  document.documentElement.style.setProperty("--pv", `url(art/preview/town-${se}-${t}.webp)`); } catch (e) {}</script>
+<noscript><style>.loader{display:none}</style></noscript>
+</head>
+<body>
+<div class="loader" id="loader" role="status" aria-label="Loading the town">
+ <div class="lc-card"><p class="lc-word">karlissa.</p><div class="lc-team"><img alt="" src="art/agents/samoyed-1.webp"><img alt="" src="art/agents/bunny-1.webp"><img alt="" src="art/agents/red-panda-1.webp"><img alt="" src="art/agents/black-kitten-1.webp"><img alt="" src="art/agents/capybara-1.webp"><img alt="" src="art/agents/toad-1.webp"><img alt="" src="art/agents/axolotl-1.webp"><img alt="" src="art/agents/highland-cow-1.webp"></div>
+  <p class="lc-cap">agents at work: putting the town together… <span class="lc-n">0 of 8 agents here</span></p></div>
+</div>
+<div class="screen" id="screen" data-time="dusk">
+ <div class="menubar">
+  <span class="wm">karlissa.</span>
+  <button data-go="town">town</button><button data-go="work">work</button><button data-open="about">about</button><button data-open="resume">résumé</button>
+  <span class="sp"></span>
+  <div class="dd"><button class="dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Time of day" title="Time of day"><span class="cur"></span></button>
+   <div class="dd-menu" role="group" aria-label="Time of day"><button data-t="day" aria-pressed="false">day</button><button data-t="dusk" aria-pressed="true">dusk</button><button data-t="night" aria-pressed="false">night</button></div></div>
+  <div class="dd"><button class="dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Season" title="Season"><span class="cur"></span></button>
+   <div class="dd-menu" role="group" aria-label="Season"><button data-se="spring" aria-pressed="false">spring</button><button data-se="summer" aria-pressed="false">summer</button><button data-se="autumn" aria-pressed="false">autumn</button><button data-se="winter" aria-pressed="false">winter</button></div></div>
+  <span class="clock" id="clock"></span>
+ </div>
+ <svg class="town" id="town" viewBox="40 -10 980 610" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An isometric cozy town; each shop is a project"></svg>
+ <div class="fx vignette" aria-hidden="true"></div><div class="fx grain" id="grain" aria-hidden="true"></div>
+ <div class="url" id="url">karlissaablay.com/</div>
+ <div class="win" id="win" role="dialog" aria-modal="false" aria-labelledby="wtitle">
+  <div class="bar" id="wbar"><h3 id="wtitle">—</h3><button id="wclose" aria-label="Close">×</button></div>
+  <div class="in" id="wbody"></div>
+ </div>
+</div>
+<nav class="list" id="list" aria-label="Projects"></nav>
+<div class="viewswitch"><button id="to-desktop">See the full town (desktop view)</button></div>
+<button id="to-phone" class="to-phone">Phone view</button>
+<script src="art/manifest.js"></script>
+<script src="art/villagers.js"></script>
+<script src="content.js"></script>
+<script src="town.js"></script>
+<script src="menu.js"></script>
+<script src="shadows.js"></script>
+</body>
+</html>

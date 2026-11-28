@@ -1,0 +1,32 @@
+/* Menu bar icon dropdowns for time of day and season (Kaye, 2026-11-27). The choice buttons keep their data-t / data-se
+   attributes, so town.js still wires and highlights them; this file only draws icons, shows the current choice on the
+   trigger and opens/closes the menus. */
+(() => {
+  /* Icons: Font Awesome Free 6.5.2 (solid), https://fontawesome.com, CC BY 4.0 (Kaye, 2026-11-27: Font Awesome over hand-drawn) */
+  const S = (vb, d, c) => `<svg class="ico" viewBox="${vb}" fill="${c}" aria-hidden="true"><path d="${d}"/></svg>`;
+  const ICON = {
+    day: S("0 0 512 512", "M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z", "#fe7c00"),   // fa-sun
+    dusk: S("0 0 640 512", "M560 160A80 80 0 1 0 560 0a80 80 0 1 0 0 160zM55.9 512H381.1h75H578.9c33.8 0 61.1-27.4 61.1-61.1c0-11.2-3.1-22.2-8.9-31.8l-132-216.3C495 196.1 487.8 192 480 192s-15 4.1-19.1 10.7l-48.2 79L286.8 81c-6.6-10.6-18.3-17-30.8-17s-24.1 6.4-30.8 17L8.6 426.4C3 435.3 0 445.6 0 456.1C0 487 25 512 55.9 512z", "#ff5e97"),   // fa-mountain-sun
+    night: S("0 0 384 512", "M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z", "#0269a4"),   // fa-moon
+    spring: S("0 0 512 512", "M512 32c0 113.6-84.6 207.5-194.2 222c-7.1-53.4-30.6-101.6-65.3-139.3C290.8 46.3 364 0 448 0h32c17.7 0 32 14.3 32 32zM0 96C0 78.3 14.3 64 32 64H64c123.7 0 224 100.3 224 224v32V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V320C100.3 320 0 219.7 0 96z", "#3f9f5a"),   // fa-seedling
+    summer: S("0 0 576 512", "M346.3 271.8l-60.1-21.9L214 448H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H544c17.7 0 32-14.3 32-32s-14.3-32-32-32H282.1l64.1-176.2zm121.1-.2l-3.3 9.1 67.7 24.6c18.1 6.6 38-4.2 39.6-23.4c6.5-78.5-23.9-155.5-80.8-208.5c2 8 3.2 16.3 3.4 24.8l.2 6c1.8 57-7.3 113.8-26.8 167.4zM462 99.1c-1.1-34.4-22.5-64.8-54.4-77.4c-.9-.4-1.9-.7-2.8-1.1c-33-11.7-69.8-2.4-93.1 23.8l-4 4.5C272.4 88.3 245 134.2 226.8 184l-3.3 9.1L434 269.7l3.3-9.1c18.1-49.8 26.6-102.5 24.9-155.5l-.2-6zM107.2 112.9c-11.1 15.7-2.8 36.8 15.3 43.4l71 25.8 3.3-9.1c19.5-53.6 49.1-103 87.1-145.5l4-4.5c6.2-6.9 13.1-13 20.5-18.2c-79.6 2.5-154.7 42.2-201.2 108z", "#00b4ab"),   // fa-umbrella-beach
+    autumn: S("0 0 512 512", "M272 96c-78.6 0-145.1 51.5-167.7 122.5c33.6-17 71.5-26.5 111.7-26.5h88c8.8 0 16 7.2 16 16s-7.2 16-16 16H288 216s0 0 0 0c-16.6 0-32.7 1.9-48.3 5.4c-25.9 5.9-49.9 16.4-71.4 30.7c0 0 0 0 0 0C38.3 298.8 0 364.9 0 440v16c0 13.3 10.7 24 24 24s24-10.7 24-24V440c0-48.7 20.7-92.5 53.8-123.2C121.6 392.3 190.3 448 272 448l1 0c132.1-.7 239-130.9 239-291.4c0-42.6-7.5-83.1-21.1-119.6c-2.6-6.9-12.7-6.6-16.2-.1C455.9 72.1 418.7 96 376 96L272 96z", "#e8742c"),   // fa-leaf
+    winter: S("0 0 448 512", "M224 0c17.7 0 32 14.3 32 32V62.1l15-15c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-49 49v70.3l61.4-35.8 17.7-66.1c3.4-12.8 16.6-20.4 29.4-17s20.4 16.6 17 29.4l-5.2 19.3 23.6-13.8c15.3-8.9 34.9-3.7 43.8 11.5s3.8 34.9-11.5 43.8l-25.3 14.8 21.7 5.8c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17l-67.7-18.1L287.5 256l60.9 35.5 67.7-18.1c12.8-3.4 26 4.2 29.4 17s-4.2 26-17 29.4l-21.7 5.8 25.3 14.8c15.3 8.9 20.4 28.5 11.5 43.8s-28.5 20.4-43.8 11.5l-23.6-13.8 5.2 19.3c3.4 12.8-4.2 26-17 29.4s-26-4.2-29.4-17l-17.7-66.1L256 311.7v70.3l49 49c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-15-15V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V449.9l-15 15c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l49-49V311.7l-61.4 35.8-17.7 66.1c-3.4 12.8-16.6 20.4-29.4 17s-20.4-16.6-17-29.4l5.2-19.3L48.1 395.6c-15.3 8.9-34.9 3.7-43.8-11.5s-3.7-34.9 11.5-43.8l25.3-14.8-21.7-5.8c-12.8-3.4-20.4-16.6-17-29.4s16.6-20.4 29.4-17l67.7 18.1L160.5 256 99.6 220.5 31.9 238.6c-12.8 3.4-26-4.2-29.4-17s4.2-26 17-29.4l21.7-5.8L15.9 171.6C.6 162.7-4.5 143.1 4.4 127.9s28.5-20.4 43.8-11.5l23.6 13.8-5.2-19.3c-3.4-12.8 4.2-26 17-29.4s26 4.2 29.4 17l17.7 66.1L192 200.3V129.9L143 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l15 15V32c0-17.7 14.3-32 32-32z", "#0269a4"),   // fa-snowflake
+  };
+  const NAME = { day: "Day", dusk: "Dusk", night: "Night", spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter" };
+  for (const dd of document.querySelectorAll(".menubar .dd")) {
+    const btn = dd.querySelector(".dd-btn"), cur = dd.querySelector(".cur"), opts = [...dd.querySelectorAll(".dd-menu button")];
+    const key = b => b.dataset.t || b.dataset.se;
+    for (const b of opts) { b.innerHTML = ICON[key(b)]; b.title = NAME[key(b)]; b.setAttribute("aria-label", NAME[key(b)]); }
+    const show = () => { const on = opts.find(b => b.getAttribute("aria-pressed") === "true") || opts[0];
+      cur.innerHTML = ICON[key(on)]; btn.title = `${btn.getAttribute("aria-label")}: ${NAME[key(on)]}`; };
+    show(); new MutationObserver(show).observe(dd, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    const open = on => { dd.classList.toggle("open", on); btn.setAttribute("aria-expanded", on); };
+    btn.addEventListener("click", e => { e.stopPropagation(); const on = !dd.classList.contains("open");
+      document.querySelectorAll(".menubar .dd.open").forEach(o => { o.classList.remove("open"); o.querySelector(".dd-btn").setAttribute("aria-expanded", false); });
+      open(on); if (on) (opts.find(b => b.getAttribute("aria-pressed") === "true") || opts[0]).focus(); });
+    for (const b of opts) b.addEventListener("click", () => { open(false); btn.focus(); });
+    dd.addEventListener("keydown", e => { if (e.key === "Escape" && dd.classList.contains("open")) { e.stopPropagation(); open(false); btn.focus(); } });
+  }
+  document.addEventListener("click", e => { if (!e.target.closest(".menubar .dd")) document.querySelectorAll(".menubar .dd.open").forEach(o => { o.classList.remove("open"); o.querySelector(".dd-btn").setAttribute("aria-expanded", false); }); });
+})();

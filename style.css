@@ -1,0 +1,535 @@
+/* Site styles: frame, windows and career window carried over from mock v7; town rules are new. */
+:root{--yellow:#ffd832;--pink:#ff5e97;--orange:#fe7c00;--teal:#00b4ab;--blue:#0269a4;--navy:#011b56;--cream:#f3f0ed;
+ --bg:#fff;--ink:#333;--mute:#666;--line:#e5e5e5;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121318;--ink:#eee;--mute:#aaa;--line:#2b2e37;--card:#1b1d24}}
+:root[data-theme="dark"]{--bg:#121318;--ink:#eee;--mute:#aaa;--line:#2b2e37;--card:#1b1d24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",sans-serif}
+h1,h2,h3{font-family:Vollkorn,serif;font-weight:400;line-height:1.15}
+/* ---------- desktop frame ---------- */
+.screen{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;min-height:420px;
+ background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--sky3))}
+.screen[data-time=day]{--sky1:#9fd6f0;--sky2:#d9f1f5;--sky3:#f6efe2}
+.screen[data-time=dusk]{--sky1:#2c3e7a;--sky2:#d9729a;--sky3:#ffc38a}
+.screen[data-time=night]{--sky1:#020c2e;--sky2:#0b2a63;--sky3:#2a3f7a}
+.screen{--mb:42px}
+.menubar{position:absolute;top:0;left:0;right:0;height:var(--mb);display:flex;align-items:center;gap:18px;padding:0 14px;z-index:5;
+ background:rgba(255,253,248,.92);border-bottom:1px solid rgba(0,0,0,.2);font-size:13px;color:#333}
+.menubar .wm{font-family:Vollkorn,serif;font-size:19px;margin-right:6px}
+.menubar button{all:unset;cursor:pointer;padding:3px 6px;border-radius:6px}
+.menubar button:hover,.menubar button:focus-visible{background:rgba(0,0,0,.06);outline:none}
+.menubar .sp{flex:1}
+.menubar .time button[aria-pressed=true]{background:var(--navy);color:#fff}
+.menubar .clock{font-variant-numeric:tabular-nums;color:#555}
+svg.town{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - var(--mb))}
+
+.screen[data-time=dusk] .body{filter:brightness(.86) saturate(1.08) sepia(.12)}
+.screen[data-time=night] .body{filter:brightness(.52) saturate(.85) hue-rotate(8deg)}
+.screen[data-time=day] .lights{opacity:.45}
+.screen[data-time=day] .glow{opacity:0}
+.glow{opacity:.85}
+.screen[data-time=night] .ground{filter:brightness(.5)}
+.screen[data-time=dusk] .ground{filter:brightness(.85) sepia(.15)}
+
+.shop{cursor:pointer;outline:none}
+.shop .hl{fill:none;stroke:#fff;stroke-width:2.5;opacity:0;transition:opacity .15s}
+.shop:hover .hl,.shop:focus-visible .hl,.shop.hover .hl{opacity:1}
+.sign:hover rect{fill:var(--yellow)}
+.shop:hover .sign rect,.shop:focus-visible .sign rect{fill:var(--yellow)}
+.sign rect{fill:#fffdf6;stroke:var(--navy);stroke-width:1.2}
+.sign text{font:600 10.5px "Open Sans",sans-serif;fill:var(--navy)}
+
+/* hand-drawn timing: everything in the scene moves on twos (12 fps, stepped) */
+.lantern{transform-box:fill-box;transform-origin:50% 0;animation:sway 1.6s steps(1) infinite}
+.lantern:nth-child(2n){animation-delay:-.8s}
+@keyframes sway{0%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
+.steam{animation:steam 1.4s steps(3) infinite;opacity:.7}
+
+.spill{opacity:.2}.screen[data-time=day] .spill{opacity:0}
+.filler,.fg{pointer-events:none}
+.rain line{stroke:#bcd3ff;stroke-width:1;opacity:.35}
+.screen[data-time=day] .neon{opacity:.55}
+.splash{animation:splash .5s steps(1) infinite}
+@keyframes splash{0%{transform:translateY(0)}50%{transform:translateY(-2px);opacity:.7}}
+.screen[data-time=night] .sakura{filter:brightness(.85) saturate(1.05)}
+.screen[data-time=dusk] .sakura{filter:brightness(.95)}
+body[data-season=spring]{--t1:#f7a8c4;--t2:#f48fb4;--t3:#ffc4d8;--t4:#ffd8e6;--t5:#ffffff;--p1:#ffc4d8;--p2:#ffd8e6;--p3:#f7a8c4;--p4:#fff;--lawn:#7fae7a}
+body[data-season=summer]{--t1:#3f8f5a;--t2:#2f7a4c;--t3:#5fae6e;--t4:#7cc489;--t5:#a6dca0;--p1:#fff3a0;--p2:#ffe96b;--p3:#fff3a0;--p4:#fffbd6;--lawn:#5f9f5a}
+body[data-season=autumn]{--t1:#e8742c;--t2:#c8502a;--t3:#f39a3a;--t4:#f6c04a;--t5:#d9452f;--p1:#e8742c;--p2:#f6c04a;--p3:#c8502a;--p4:#f39a3a;--lawn:#a3a46a}
+body[data-season=winter]{--t1:#e9eef5;--t2:#d7dee9;--t3:#f6f8fb;--t4:#ffffff;--t5:#c9d3e2;--p1:#ffffff;--p2:#f2f6ff;--p3:#ffffff;--p4:#e6eefc;--lawn:#e8edf3}
+.oldtown .body{filter:sepia(.55) saturate(.8)}
+.screen[data-time=night] .oldtown .body{filter:sepia(.55) saturate(.8) brightness(.62)}
+.screen[data-time=dusk] .oldtown .body{filter:sepia(.6) saturate(.85) brightness(.88)}
+
+.win.wide{width:min(780px,94%);max-height:86%}
+.floorhit polygon{fill:#ffd832;fill-opacity:0;pointer-events:none;transition:fill-opacity .12s}
+.floorhit.hov polygon{fill-opacity:.35}
+.careerhit{fill:#000;fill-opacity:0;cursor:pointer}
+.floortip{opacity:0;pointer-events:none;transition:opacity .12s}.floortip.on{opacity:1}
+.floortip rect{fill:rgba(250,247,240,.94);stroke:rgba(1,27,86,.28);stroke-width:.7}
+.floortip text{font:600 11px "Open Sans",sans-serif;fill:#011b56;white-space:pre}
+.floorhit.sel polygon{fill:#fff;fill-opacity:.45}
+.career{display:grid;grid-template-columns:190px 1fr;gap:16px}
+@media (max-width:640px){.career{grid-template-columns:1fr}}
+.dir{background:#0c1a3d;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;color:#fff}
+.dir .ind{font:700 13px ui-monospace,Menlo,monospace;color:#ffb14a;background:#000;border-radius:6px;padding:6px 8px;text-align:center;letter-spacing:.08em;text-shadow:0 0 6px #ff8a00}
+.dir .fl{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.12);font-size:13px}
+.dir .fl b{font:600 12px ui-monospace,Menlo,monospace;width:38px;color:var(--fc)}
+.dir .fl:hover,.dir .fl:focus-visible{background:rgba(255,255,255,.08)}
+.dir .fl.on{background:var(--fc);color:#0c1a3d}
+.dir .fl.on b{color:#0c1a3d}
+.tl{position:relative;height:30px;margin-top:6px;border-top:1px solid rgba(255,255,255,.2)}
+.tl i{position:absolute;top:6px;height:8px;border-radius:3px}
+.tl span{position:absolute;bottom:0;font-size:10px;color:#9fb0d0}
+.det h4{font:400 26px Vollkorn,serif;margin:0 0 6px;color:#222}
+.det h5{font:600 12px "Open Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#888;margin:14px 0 4px}
+.det .kind{margin:0 0 4px}
+.det .role{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e5e0d8;padding:3px 0;font-size:14px}
+.det .role span{color:#888;white-space:nowrap}
+.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0 4px}
+.met{background:#fff;border:1px solid #eee;border-top:3px solid var(--fc);border-radius:8px;padding:8px 10px}
+.met b{display:block;font:400 26px/1.1 Vollkorn,serif;color:#222}
+.met span{font-size:12px;color:#666}
+.det ul{margin:0;padding-left:18px;font-size:14px}
+.det li{margin-bottom:4px}
+.needs{margin-top:12px;border:1px dashed #ff5e97;background:#fff4f8;border-radius:8px;padding:8px 10px;font-size:13px;color:#7a2a4a}
+@keyframes blink{0%{opacity:1}50%{opacity:.35}}
+.blink{animation:blink 1.2s steps(1) infinite}
+.screen[data-time=day] .win-lit{opacity:.4}
+@keyframes steam{0%{transform:translateY(0);opacity:.7}100%{transform:translateY(-9px);opacity:0}}
+
+/* windows (case studies) */
+.win{position:absolute;z-index:8;width:min(440px,70%);background:#fffdf8;color:#333;border:2px solid var(--navy);border-radius:10px;
+ box-shadow:10px 12px 0 rgba(1,27,86,.22);display:none;max-height:78%;overflow:auto}
+.win.open{display:block;animation:pop .18s steps(3)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.win .bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--c,var(--teal));color:#fff;cursor:grab;position:sticky;top:0}
+.win .bar h3{margin:0;font-size:17px;flex:1}
+.win .bar button{all:unset;cursor:pointer;width:22px;height:22px;text-align:center;border-radius:6px;background:rgba(255,255,255,.25);font-weight:700}
+.win .bar button:focus-visible{outline:2px solid #fff}
+.win .in{padding:12px 16px 16px;font-size:14px}
+.win .in .kind{color:#777;font-style:italic;font-family:Vollkorn,serif;margin:0 0 8px}
+.url{position:absolute;left:12px;bottom:10px;z-index:6;font:12px ui-monospace,Menlo,monospace;background:rgba(255,253,248,.9);padding:3px 8px;border-radius:6px;color:#333}
+
+/* ---------- full-page site ---------- */
+html,body{height:100%}
+body{overflow-x:hidden}
+.screen{border:0;border-radius:0;aspect-ratio:auto;height:100vh;min-height:520px}
+.list{display:none}
+
+/* sprites: painted once in daylight, relit in code */
+/* one relight filter whose matrix JS slides between times (town.js relight); off entirely once settled at day */
+/* everything else fades on the same half second */
+@property --sky1{syntax:"<color>";inherits:true;initial-value:#9fd6f0}
+@property --sky2{syntax:"<color>";inherits:true;initial-value:#d9f1f5}
+@property --sky3{syntax:"<color>";inherits:true;initial-value:#f6efe2}
+/* time switches (2026-11-27): the town flips in one update with no transitions inside it (else Chrome re-rasters the
+   whole SVG every frame and drops sprites mid-switch); the view transition crossfades old frame -> new on the GPU */
+.screen.instant,.screen.instant .town,.screen.instant .town *{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+.screen[data-time=day] .sp .lit{opacity:0}
+.screen[data-time=dusk] .sp .lit{opacity:.7}
+.screen[data-time=night] .sp .lit{opacity:1}
+.far{opacity:.92}
+.shop{cursor:pointer;outline:none}
+.shop:hover .sp,.shop:focus-visible .sp,.shop.hover .sp{filter:url(#outline)}
+.wire{fill:none;stroke:#2b2622;stroke-width:.8;opacity:.7}
+.screen[data-time=night] .wire{stroke:#0d0f1a}
+.pt{pointer-events:none}
+
+/* phone: a still town and a plain list */
+@media (max-width:979px){
+ .screen{height:62vh;min-height:360px}
+ .menubar .time,.menubar .clock{display:none}
+ .win{position:fixed;left:8px!important;right:8px;top:48px!important;width:auto;max-height:85vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.sign text{font-size:8px}
+.sign rect{stroke-width:.9}
+
+.oldtown.shop .sp,.oldtown.shop:hover .sp,.oldtown.shop.hover .sp{filter:none}
+.oldhalo{opacity:0;pointer-events:none;transition:opacity .15s}
+.oldhalo.on{opacity:1}
+.shadows{pointer-events:none}
+
+/* intro billboard */
+.bbbig{font:400 44px Vollkorn,serif;fill:#fffdf6;transition:fill 1.2s}
+.bbsub{font:600 25px "Open Sans",sans-serif;fill:#eef1ff;transition:fill 1.2s}   /* 600: the sub lines are small once the slides are fitted */
+.bbwash{opacity:0;transition:opacity 1.2s}
+.screen[data-time=day] .bbwash{opacity:1}
+.screen[data-time=day] .bbbig{fill:#2a2d58}.screen[data-time=day] .bbsub{fill:#363b66}
+.bbscreen{pointer-events:none}
+.screen[data-time=night] .bbscreen{filter:url(#glow-soft)}
+
+/* ?edit=1 */
+.editgrid line{stroke:#2a6fdb;stroke-width:.4;opacity:.35}
+.editgrid line.major{stroke-width:.8;opacity:.6}
+.editgrid text{font:600 5px "Open Sans",sans-serif;fill:#2a6fdb;text-anchor:middle}
+.editfoot{fill:#ff5e97;fill-opacity:.25;stroke:#ff5e97;stroke-width:1;pointer-events:none}
+.editing .bb,.editing [data-mv]{cursor:grab}   /* the drag hand belongs to ?edit=1 only (Kaye, 2026-11-27: the car and park showed a hand) */
+.editpanel{position:absolute;right:16px;bottom:16px;z-index:20;width:260px;padding:12px 14px;border-radius:12px;background:#fffdf6;color:#011b56;box-shadow:0 6px 24px rgba(0,0,0,.2);font:13px "Open Sans",sans-serif;display:grid;gap:7px}
+.editpanel b{font:600 16px Vollkorn,serif}
+.editpanel .row{display:flex;gap:6px;align-items:center}
+.editpanel .row span{flex:1}
+.editpanel select#epick,.editpanel select#eadd{flex:1;min-width:0}
+.editpanel button,.editpanel select{font:600 12px "Open Sans",sans-serif;padding:4px 9px;border:1.5px solid #011b56;border-radius:7px;background:#fff;color:#011b56;cursor:pointer}
+.editpanel button:hover{background:#011b56;color:#fff}
+.editpanel code{font:12px ui-monospace,Menlo,monospace;background:#eef1f8;padding:5px 7px;border-radius:6px}
+.editpanel small{color:#555}
+
+.picked{filter:drop-shadow(0 0 1.5px #ff5e97) drop-shadow(0 0 1.5px #ff5e97)}
+.editpanel #ecopied{font-size:12px;color:#2a7a3a}
+
+.editpanel{position:absolute}
+.editpanel #efold{position:absolute;top:8px;right:8px;padding:0 8px;font-size:15px;line-height:20px}
+.editpanel.folded>*:not(#efold):not(#ename){display:none}
+.editpanel.folded{width:auto;padding-right:44px}
+.editpanel select#epick,.editpanel select#eadd{width:0}
+.editpanel .row{min-width:0}
+
+/* daytime: window gleam + cloud shadows */
+.gleam{opacity:0;pointer-events:none}   /* decorative: never catch the pointer (it was covering Career's lower floors) */
+.screen[data-time=day] .gleam{opacity:.95}
+.clouds{opacity:0;pointer-events:none}
+.clouds image{mix-blend-mode:multiply}
+.screen[data-time=day] .clouds{opacity:1}
+
+/* shadows: one solid layer faded as a whole (same darkness everywhere, no doubling) */
+.shadows,.contact,.pools{pointer-events:none}
+.shadows{opacity:.32} .screen[data-time=dusk] .shadows{opacity:.2} .screen[data-time=night] .shadows{opacity:0}
+.contact{opacity:.32} .screen[data-time=night] .contact{opacity:.4}
+.vshadow{pointer-events:none;opacity:.9} .screen[data-time=dusk] .vshadow{opacity:.85} .screen[data-time=night] .vshadow{opacity:.75}
+.pools{opacity:0} .screen[data-time=dusk] .pools{opacity:.45} .screen[data-time=night] .pools{opacity:1}
+
+/* ground tint: multiplies the ground like the old dusk/night matrices did */
+.gtint{pointer-events:none;mix-blend-mode:multiply;fill:#fff;opacity:0}
+.screen[data-time=dusk] .gtint{fill:#f5c8c4;opacity:1}
+.screen[data-time=night] .gtint{fill:#5c618c;opacity:1}
+
+/* dusk effects */
+.golden,.sunpath{pointer-events:none;opacity:0}
+.screen[data-time=dusk] .golden,.screen[data-time=dusk] .sunpath{opacity:1}
+.sunpath ellipse{animation:sunglint 2.6s ease-in-out infinite}
+@keyframes sunglint{0%,100%{opacity:.15}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sunpath ellipse{animation:none;opacity:.7}}
+
+/* the agents: name tags only while you hover one (or tap it on a phone) */
+.agent{cursor:default}
+.agent-tag{opacity:0;pointer-events:none;transition:opacity .18s}
+.agent-tag.on{opacity:1}
+
+
+/* Lofi Night's finish (Kaye, 2026-11-27): darker corners + faint film grain at 12 fps. Both ignore clicks.
+   Vignette = Lofi's radial (clear to 50%, black at the edge), stronger than Lofi at Kaye's ask: clear to 40%, 35% by day, 50% at dusk, 65% at night; grain 12%. */
+.fx{position:absolute;left:0;right:0;bottom:0;height:calc(100% - var(--mb));pointer-events:none}
+.vignette{background:radial-gradient(62% 68% at 50% 50%,transparent 40%,#000 100%);opacity:.5;transition:opacity .5s}
+.screen[data-time=day] .vignette{opacity:.35}
+.screen[data-time=night] .vignette{opacity:.65}
+/* grain moves as a GPU layer (efficiency pass, 2026-11-27): the strip slides up one frame per step instead of the whole
+   screen being repainted 12 times a second; same 4 frames at 12 fps */
+.grain{opacity:.12;overflow:hidden}
+.grain::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 1024px);background:var(--grain) 0 0/256px 1024px;will-change:transform;animation:grain .333s steps(4) infinite}
+@keyframes grain{to{transform:translateY(-1024px)}}
+@media (prefers-reduced-motion:reduce){.grain::before{animation:none}}
+
+
+/* ---------- neon glass labels + windows (Kaye picked option B of memory/design/ui_options.html, 2026-11-27) ----------
+   Labels: dark navy tubes with a teal neon edge; hover turns pink. Windows: dark tinted glass with a neon edge in the
+   shop's colour, mixed with white (--cn) so a dark shop colour still glows. */
+.sign rect{fill:rgba(1,20,62,.84);stroke:#7fe9e3;stroke-width:1.1}
+.sign text{fill:#fff;font-weight:600}
+.sign{filter:drop-shadow(0 0 2.2px rgba(0,180,171,.9))}
+.sign.hot rect,.sign:hover rect,.shop:hover .sign rect,.shop:focus-visible .sign rect{fill:rgba(1,20,62,.84);stroke:#ff9cc0}
+.sign.hot,.sign:hover,.shop:hover .sign,.shop:focus-visible .sign{filter:drop-shadow(0 0 3.2px rgba(255,94,151,1))}
+/* the animals aren't clickable, so their tags drop the neon: a frosted cream pill with navy text, no glow (Kaye, 2026-11-27) */
+.agent-tag rect{fill:rgba(250,247,240,.9);stroke:rgba(1,27,86,.28);stroke-width:.7}
+.agent-tag text{fill:#011b56}
+.screen[data-time=night] .agent-tag rect{fill:rgba(233,230,240,.86)}   /* a touch dimmer after dark so they don't glare */
+
+.win{--cn:color-mix(in srgb,var(--c,#ff5e97) 62%,#fff);background:rgba(8,14,40,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ color:#e9e7f3;border:1.5px solid var(--cn);border-radius:14px;
+ box-shadow:0 0 14px color-mix(in srgb,var(--cn) 75%,transparent),inset 0 0 12px color-mix(in srgb,var(--cn) 25%,transparent),0 18px 40px rgba(0,0,0,.45)}
+.win .bar{background:rgba(8,14,40,.92);padding:12px 16px 6px;color:#fff}
+.win .bar h3{font-size:24px;color:#fff;text-shadow:0 0 10px var(--cn),0 0 2px #fff}
+.win .bar button{width:24px;height:24px;line-height:22px;border-radius:50%;background:transparent;border:1.5px solid #7fe9e3;color:#bff5f1;font-weight:600;
+ box-shadow:0 0 6px rgba(0,180,171,.7);box-sizing:border-box}
+.win .bar button:hover{border-color:#ff9cc0;color:#ffd1e2;box-shadow:0 0 8px rgba(255,94,151,.9)}
+.win .in{padding:4px 16px 16px}
+.win .in .kind{color:var(--cn)}
+.win a{color:var(--cn)} .win a.go{font-weight:700}
+.win::-webkit-scrollbar{width:8px}.win::-webkit-scrollbar-thumb{background:rgba(127,233,227,.35);border-radius:4px}
+/* the career window's detail pane on glass */
+.dir{background:rgba(0,0,0,.28)}
+.det h4,.met b{color:#fff}
+.det h5{color:#9fb0d0}
+.det .role{border-bottom-color:rgba(255,255,255,.14)}
+.det .role span,.met span{color:#b8bfd6}
+.met{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.needs{background:rgba(255,94,151,.12);border-color:#ff9cc0;color:#ffd1e2}
+
+/* ---------- menu bar: bigger wordmark, icon dropdowns for time of day and season (Kaye, 2026-11-27) ---------- */
+.menubar{font-size:14.5px;gap:20px;padding:0 18px}
+.menubar .wm{font-size:21px;line-height:1;position:relative;top:.5px}   /* lowercase body of the wordmark centred with the links and icons */
+.menubar > button,.menubar .dd{align-self:center}
+.dd{position:relative;display:flex;top:1px}   /* icons' centre level with the links' lowercase */
+.menubar .dd-btn{display:flex;align-items:center;padding:4px;border-radius:8px}
+.dd-btn .cur{display:flex}
+.menubar .dd-btn[aria-expanded=true]{background:rgba(0,0,0,.08)}
+.dd-menu{position:absolute;top:calc(100% + 7px);right:-4px;display:none;gap:4px;padding:6px;background:#fffdf8;border:1px solid rgba(1,27,86,.18);
+ border-radius:12px;box-shadow:0 8px 22px rgba(1,27,86,.22)}
+.dd.open .dd-menu{display:flex}
+.menubar .dd-menu button{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:9px;transition:background .15s,transform .15s}
+.menubar .dd-menu button:hover,.menubar .dd-menu button:focus-visible{background:rgba(1,27,86,.07);transform:translateY(-1px)}
+.menubar .dd-menu button[aria-pressed=true]{background:rgba(1,27,86,.1);box-shadow:inset 0 0 0 1.6px var(--navy)}
+.ico{width:20px;height:20px;display:block}
+.dd-btn .ico{width:20px;height:20px}
+
+
+/* ---------- app windows (Kaye approved memory/design/app_windows.html, 2026-11-27) ----------
+   The app shops: pitch, store badge, a fan of three (phones, or Mac windows for desk apps) with the clip in the
+   middle, facts, Impact, What I learned, Built with. Sizes and colours copied from the mock; the mock's .glow/.body are
+   .aglow/.abody here because the town already uses those class names. The window scrolls inside itself. */
+.win.app{width:min(760px,94%);max-height:calc(100% - var(--mb) - 36px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;font-size:15px;line-height:1.55}
+.win.app .bar{padding:14px 18px 2px;z-index:3}
+.win.app .bar h3{font-size:26px}
+.win.app .in{padding:0}
+.win.app .pitch{padding:2px 18px 0;margin:0;color:#f1effa}
+.win.app .store{display:flex;align-items:center;gap:10px;margin:10px 18px 0;padding:7px 12px;border-radius:10px;width:max-content;max-width:calc(100% - 36px);
+ border:1px solid rgba(255,216,50,.55);background:rgba(255,216,50,.08);box-shadow:0 0 10px rgba(255,216,50,.18)}
+.win.app .store b{font-weight:600;color:#ffe680;font-size:13px;white-space:nowrap}
+.win.app .store span{font-size:13px;color:#e9e7f3}
+.win.app .store svg{width:15px;height:15px;fill:#fff;flex:none}
+.win.app .fan{position:relative;height:440px;margin:6px 0 2px}
+.win.app .ph{position:absolute;top:34px;width:178px;background:#0d0d10;border-radius:28px;padding:6px;box-shadow:0 0 0 1.5px #2b2b33,0 16px 30px rgba(0,0,0,.5)}
+.win.app .ph img,.win.app .ph video{display:block;width:100%;aspect-ratio:1008/2244;object-fit:cover;border-radius:22px;background:#0d0d10}
+.win.app .ph::after{content:"";position:absolute;top:12px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#0d0d10;box-shadow:0 0 0 1.5px #222}
+.win.app .ph.l{left:calc(50% - 250px);transform:rotate(-8deg) scale(.86);transform-origin:bottom center}
+.win.app .ph.r{left:calc(50% + 72px);transform:rotate(8deg) scale(.86);transform-origin:bottom center}
+.win.app .ph.m{left:calc(50% - 89px);top:8px;z-index:2;box-shadow:0 0 0 1.5px #2b2b33,0 0 22px color-mix(in srgb,var(--cn) 55%,transparent),0 18px 34px rgba(0,0,0,.55)}
+.win.app .aglow{position:absolute;left:15%;right:15%;top:12%;bottom:6%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cn) 45%,transparent),transparent);filter:blur(20px)}
+.win.app .fan.desk{height:330px}
+.win.app .mac{position:absolute;background:#1b1c24;border-radius:10px;padding:22px 0 0;overflow:hidden;box-shadow:0 0 0 1px #34364a,0 16px 30px rgba(0,0,0,.5)}
+.win.app .mac i{position:absolute;top:8px;left:10px;width:7px;height:7px;border-radius:50%;background:#ff5f57;box-shadow:11px 0 #febc2e,22px 0 #28c840}
+.win.app .mac img,.win.app .mac video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#1b1c24}
+.win.app .mac.l{width:300px;left:calc(50% - 345px);top:70px;transform:rotate(-4deg);opacity:.9}
+.win.app .mac.r{width:300px;left:calc(50% + 45px);top:70px;transform:rotate(4deg);opacity:.9}
+.win.app .mac.m{width:440px;left:calc(50% - 220px);top:16px;z-index:2;box-shadow:0 0 0 1px #34364a,0 0 22px color-mix(in srgb,var(--cn) 55%,transparent),0 18px 34px rgba(0,0,0,.55)}
+.win.app .facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 18px 4px;font-size:13px}
+.win.app .facts b{color:#7fe9e3;font-weight:600;margin-right:5px}
+.win.app .abody{padding:0 18px 18px;font-size:14px}
+.win.app .abody h4{margin:12px 0 4px;font:600 12px "Open Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7fe9e3}
+.win.app .abody ul{margin:0;padding-left:18px}
+.win.app .abody p{margin:0}
+.win.app .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.win.app .nums div{border:1px solid rgba(127,233,227,.3);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.03)}
+.win.app .nums .todo{border:1px dashed rgba(255,216,50,.7);background:rgba(255,216,50,.06)}
+.win.app .nums .todo b{color:#ffe680}
+.win.app .nums b{display:block;font:400 24px/1.1 Vollkorn,serif;color:#fff}
+.win.app .nums span{font-size:12px;color:#b8bfd6}
+.win.app .learn li{margin-bottom:5px}
+.win.app .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.win.app .chips i{font-style:normal;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.22);color:#d8d6e6}
+/* the Mac/web shops (memory/design/app_windows_2.html): teal badge, fan-art credit, coming-soon frames */
+.win.app .store.dev{border-color:rgba(127,233,227,.5);background:rgba(127,233,227,.07);box-shadow:none}
+.win.app .store.dev b{color:#7fe9e3}
+.win.app .abody p.credit{margin-top:10px;font-size:12px;color:#b8bfd6}
+.win.app .mac .soon{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:10px;
+ background:linear-gradient(160deg,#141a3a,#22305a 55%,color-mix(in srgb,var(--c) 55%,#1a2440))}
+.win.app .mac .soon b{display:block;font:400 22px Vollkorn,serif;color:#fff;text-shadow:0 0 10px var(--cn)}
+.win.app .mac .soon span{font-size:12px;color:#cfd3e6}
+@media (max-width:720px){
+ .win.app .fan{height:330px}
+ .win.app .ph{width:132px}
+ .win.app .ph.l{left:calc(50% - 190px)}
+ .win.app .ph.r{left:calc(50% + 58px)}
+ .win.app .ph.m{left:calc(50% - 66px)}
+ .win.app .nums{grid-template-columns:1fr 1fr}
+ .win.app .fan.desk{height:230px}
+ .win.app .mac.m{width:300px;left:calc(50% - 150px)}
+ .win.app .mac.l,.win.app .mac.r{width:200px}
+ .win.app .mac.l{left:calc(50% - 215px)}
+ .win.app .mac.r{left:calc(50% + 15px)}
+}
+@media (max-width:979px){.win.app{left:16px!important;right:16px;width:auto;max-height:calc(100vh - 64px)}}
+
+/* ---------- About window (Kaye approved memory/design/about_mock.html, 2026-11-27) ----------
+   Rides on the .win.app frame (width, inner scroll, sticky bar, phone rules). Sizes and colours copied from the mock;
+   its .lead/.nums/.flow/.links are ab- prefixed here so they can't touch the app windows or the town. */
+.win.about .bar{padding:14px 22px 6px;background:rgba(8,14,40,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}   /* text scrolling under the short label stays hidden */
+.win.about .bar h3{font:600 12px "Open Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7fe9e3;text-shadow:none}
+.win.about .ab-in{padding:2px 22px 22px;font-size:15px;line-height:1.55}
+.win.about .ab-h{font:400 30px/1.2 Vollkorn,serif;color:#fff;margin:6px 0 12px;text-shadow:0 0 10px var(--cn),0 0 2px #fff}
+.win.about .ab-in p{margin:0 0 10px;color:#ecebf5;font-size:15px}
+.win.about .ab-in h4{margin:20px 0 8px;font:600 12px "Open Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7fe9e3}
+.win.about .ab-lead{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.win.about .ab-lead div,.win.about .ab-nums div{border:1px solid rgba(127,233,227,.3);border-radius:10px;background:rgba(255,255,255,.03)}
+.win.about .ab-lead div{padding:10px 12px}
+.win.about .ab-lead b{display:block;font:400 19px/1.25 Vollkorn,serif;color:#fff;margin-bottom:4px}
+.win.about .ab-lead span{font-size:13.5px;color:#cfd3e6;line-height:1.5}
+.win.about .ab-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.win.about .ab-nums div{padding:8px 10px}
+.win.about .ab-nums b{display:block;font:400 22px/1.1 Vollkorn,serif;color:#fff}
+.win.about .ab-nums span{font-size:11.5px;color:#b8bfd6;line-height:1.35;display:block;margin-top:3px}
+.win.about .ab-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 8px;font-size:13px}
+.win.about .ab-flow i{font-style:normal;padding:3px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:#e2e0ef}
+.win.about .ab-flow em{font-style:normal;color:#7fe9e3}
+.win.about .ab-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.win.about .ab-links a{color:#7fe9e3;text-decoration:none;border:1px solid rgba(127,233,227,.5);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:400;
+ transition:background .15s,transform .15s;overflow-wrap:anywhere}
+.win.about .ab-links a:hover,.win.about .ab-links a:focus-visible{background:rgba(127,233,227,.12);transform:translateY(-1px)}
+@media (max-width:720px){.win.about .ab-lead{grid-template-columns:1fr}.win.about .ab-nums{grid-template-columns:1fr 1fr}.win.about .ab-h{font-size:25px}}
+/* Résumé window (vending machine): quick grab. Neon frame like the others; Vollkorn name, three action tiles, glance list. */
+.win.resume{width:min(520px,94%)}
+.rs{padding:2px 0 4px}
+.rs-h{font:400 28px/1.15 Vollkorn,serif;color:#fff;margin:2px 0 0;text-shadow:0 0 10px var(--cn),0 0 2px #fff}
+.rs-sub{margin:2px 0 8px;color:var(--cn);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.rs-line{margin:0 0 12px;color:#ecebf5;font-size:14.5px;line-height:1.5}
+.rs-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rs-acts a{display:block;text-decoration:none;border:1.5px solid rgba(127,233,227,.55);border-radius:10px;padding:9px 10px;color:#fff;font-weight:700;font-size:15px;
+ background:rgba(255,255,255,.04);transition:transform .15s,box-shadow .15s,border-color .15s}
+.rs-acts a span{display:block;font-weight:400;font-size:11.5px;color:#b8bfd6;margin-top:2px;overflow-wrap:anywhere}
+.rs-acts a:hover,.rs-acts a:focus-visible{transform:translateY(-2px);border-color:#ff9cc0;box-shadow:0 0 10px rgba(255,94,151,.6);outline:none}
+.rs-acts a.rs-pdf{border-color:var(--cn);background:color-mix(in srgb,var(--cn) 22%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--cn) 45%,transparent)}
+.rs h4{margin:16px 0 6px;font:600 12px "Open Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7fe9e3}
+.rs-gl{list-style:none;margin:0;padding:0}
+.rs-gl li{display:grid;grid-template-columns:104px 1fr auto;gap:10px;padding:5px 0;border-bottom:1px solid rgba(127,233,227,.14);font-size:13.5px;color:#dfe2f0}
+.rs-gl b{color:#fff}.rs-gl i{font-style:normal;color:#b8bfd6;white-space:nowrap}
+.rs-open{margin:12px 0 4px;color:#ecebf5;font-size:14px}
+.rs-more{margin:6px 0 0;font-size:14px}.rs-more a{font-weight:700;text-decoration:none}.rs-more a:hover{text-decoration:underline}
+@media (max-width:520px){.rs-acts{grid-template-columns:1fr}.rs-gl li{grid-template-columns:1fr auto;row-gap:1px}.rs-gl li span{grid-column:1/-1;grid-row:2;color:#b8bfd6}}
+/* Phone intro (Kaye, 2026-11-27): full-height town, the billboard words straight on the art (option A of
+   memory/design/hero_mobile.html: bold white Vollkorn, deep shadow), and a circled arrow in the same style down to the list. */
+.m-intro{display:none}
+@media (max-width:979px){
+ .screen{height:100vh;height:100svh;min-height:520px}
+ .sign{display:none}   /* buildings aren't tappable on phones, and the tags collided with the hero */
+ .m-intro{display:flex;position:absolute;inset:0;z-index:5;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding:0 20px}
+ .m-card{max-width:340px;text-align:center}
+ .m-big{margin:0;font:600 40px/1.1 Vollkorn,serif;color:#fff;text-shadow:0 2px 0 rgba(10,14,40,.55),0 4px 18px rgba(10,14,40,.85),0 0 40px rgba(10,14,40,.6)}
+ .m-sub{margin:10px 0 0;font:700 17px/1.4 "Open Sans",sans-serif;color:#fff;text-shadow:0 2px 0 rgba(10,14,40,.5),0 3px 12px rgba(10,14,40,.9)}
+ .m-down{all:unset;pointer-events:auto;position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));width:52px;height:52px;margin-left:-26px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;border:2.5px solid #fff;box-sizing:border-box;
+  filter:drop-shadow(0 2px 0 rgba(10,14,40,.55)) drop-shadow(0 4px 10px rgba(10,14,40,.85));animation:mdown 1.6s ease-in-out infinite}
+ .m-down svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+ .m-down:focus-visible{outline:2px solid #fff;outline-offset:4px}
+ .url{display:none}
+}
+@keyframes mdown{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+/* Phone menu (Kaye, 2026-11-27): no time/season pickers (real Denver time and season); "work" replaces "town" and jumps to the list. */
+.menubar [data-go=work]{display:none}
+@media (max-width:979px){
+ .menubar .dd{display:none}
+ .menubar [data-go=town]{display:none}
+ .menubar [data-go=work]{display:inline-block}
+}
+/* Phones (Kaye, 2026-11-27): the town is a picture there, not buttons (no accidental taps); the list below is the way in.
+   "See the full town" switches to the desktop layout (index.html sets the viewport to 1280); "Phone view" comes back. */
+.viewswitch,.to-phone{display:none}
+@media (max-width:979px){
+ .town{pointer-events:none}
+ .viewswitch{display:block;padding:4px 16px 28px;text-align:center}
+ .viewswitch button{all:unset;cursor:pointer;font:600 14px "Open Sans",sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:8px}
+}
+/* sized for a phone zoomed out to ~30% (a 1280-wide layout on a ~390 screen): about 16px text on the glass */
+.forced-desktop .to-phone{all:unset;display:block;position:fixed;right:40px;bottom:40px;z-index:20;cursor:pointer;font:700 52px "Open Sans",sans-serif;color:#fff;
+ background:#ff5e97;border-radius:999px;padding:34px 64px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.forced-desktop .screen{height:800px;min-height:0}   /* a portrait phone in desktop view: keep the desktop shape so the whole town shows */
+/* phone layout runs up to 979 px (Kaye, 2026-11-27): on wider screens in that range keep the list and windows a readable width */
+@media (max-width:979px){ .list{max-width:720px;margin:0 auto} .win{max-width:760px;margin:0 auto} }
+
+/* ---------- the old town window (approved memory/design/oldtown_mock.html, 2026-11-27): an old shop's paper notice, not neon ---------- */
+.win.old{--ink2:#3d2a1c;--sep:#8a6a4a;--lantern:#b5452f;color:var(--ink2);-webkit-backdrop-filter:none;backdrop-filter:none;
+ background:#f4e8d2 radial-gradient(120% 90% at 30% 10%,#fbf3e2,#efdfc2 70%,#e6d2b0);border:1.5px solid var(--sep);border-radius:10px;
+ box-shadow:inset 0 0 0 5px #f4e8d2,inset 0 0 0 6px rgba(138,106,74,.55),0 18px 40px rgba(30,20,10,.45)}
+.win.old .bar{background:#f6ecd8;color:var(--ink2);border-bottom:1px solid rgba(138,106,74,.25)}
+.win.old .bar h3{color:var(--ink2);text-shadow:none;font-family:Vollkorn,serif;font-weight:400}
+.win.old .bar button{border-color:var(--sep);color:var(--sep);box-shadow:none}
+.win.old .bar button:hover{background:rgba(138,106,74,.15);border-color:var(--sep);color:var(--ink2);box-shadow:none}
+.win.old::-webkit-scrollbar-thumb{background:rgba(138,106,74,.45)}
+.ot{padding:4px 20px 20px}
+.ot h2{margin:4px 0 10px;font:600 28px/1.15 Vollkorn,serif;color:var(--ink2)}
+.ot p{margin:0 0 10px}
+.ot q{font-family:Vollkorn,serif;font-style:italic;quotes:"\201C" "\201D"}
+.ot h4{margin:20px 0 10px;font:600 12px "Open Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lantern);display:flex;align-items:center;gap:10px}
+.ot h4::after{content:"";flex:1;height:1px;background:rgba(138,106,74,.4)}
+.ot .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ot .print{all:unset;cursor:pointer;display:block;background:#fffaf0;padding:7px 7px 9px;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 6px 14px rgba(60,40,20,.18);transition:transform .18s,box-shadow .18s}
+.ot .print:nth-child(odd){transform:rotate(-1.2deg)}.ot .print:nth-child(even){transform:rotate(1deg)}
+.ot .print:hover,.ot .print:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 10px 22px rgba(60,40,20,.28)}
+.ot .print:focus-visible{outline:2px solid var(--lantern);outline-offset:2px}
+.ot .print img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:sepia(.18)}
+.ot .print b{display:block;margin-top:7px;font:600 15px/1.2 Vollkorn,serif;color:var(--ink2)}
+.ot .print i{display:block;font:normal 600 10.5px "Open Sans",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--sep);margin-top:2px}
+.ot .print span{display:block;font-size:12px;line-height:1.4;margin-top:4px;color:#5b4532}
+.ot .post{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;text-decoration:none;color:inherit;background:#fffaf0;padding:10px;border-radius:4px;
+ box-shadow:0 6px 14px rgba(60,40,20,.18);transition:transform .18s}
+.ot .post:hover{transform:translateY(-2px)}
+.ot .post img{width:100%;display:block;border:1px solid rgba(138,106,74,.35);filter:sepia(.25)}
+.ot .post b{display:block;font:600 19px/1.25 Vollkorn,serif;color:var(--ink2)}
+.ot .post span{display:block;font-size:13px;color:#5b4532;margin-top:4px}
+.ot .post em{display:inline-block;margin-top:10px;font:normal 700 14px "Open Sans",sans-serif;color:var(--lantern)}
+.ot .more{margin:16px 0 0;font-size:14px}
+.win.old .ot a:not(.post){color:var(--lantern);font-weight:700;text-decoration:none}.win.old .ot a:not(.post):hover{text-decoration:underline}
+@media (max-width:620px){ .win.old .bar h3{font-size:21px;white-space:nowrap} .ot .shelf{grid-template-columns:1fr 1fr} .ot .post{grid-template-columns:1fr} .ot h2{font-size:24px} .ot{padding:4px 14px 16px} }
+.lightbox{position:fixed;inset:0;z-index:30;background:rgba(30,20,10,.78);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lightbox.on{display:grid}
+.lightbox img{max-width:min(1000px,100%);max-height:84vh;border:8px solid #fffaf0;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.lightbox button{all:unset;position:fixed;top:14px;right:16px;width:36px;height:36px;border-radius:50%;background:#fffaf0;color:#3d2a1c;text-align:center;font:600 22px/36px "Open Sans",sans-serif;cursor:pointer}
+
+/* season effects overlay (town.js "season effects"; approved memory/design/season_fx.html, 2026-11-27) */
+svg.sfx{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - var(--mb));pointer-events:none;z-index:1;will-change:transform}
+.sfx-fly,.sfx-leaf,.sfx-wind,.sfx-snow{display:none}
+body[data-season=summer] .screen:not([data-time=day]) .sfx-fly{display:inline}   /* fireflies come out at dusk and night */
+body[data-season=autumn] .sfx-leaf,body[data-season=autumn] .sfx-wind{display:inline}
+body[data-season=winter] .sfx-snow{display:inline}
+body:not([data-season=spring]) .pt{display:none}   /* the falling petals are spring's now */
+/* pause when unseen (town.js): CSS animations hold while the town is off screen or the tab is hidden */
+.screen.paused *,.screen.paused *::before,.screen.paused *::after{animation-play-state:paused!important}
+/* …except the windows: on phones the town is scrolled away while a window opens, and a held pop-in stays invisible */
+.screen.paused .win,.screen.paused .win *,.screen.paused .lightbox,.screen.paused .lightbox *{animation-play-state:running!important}
+
+/* ---------- loading cover (Kaye's pick, memory/design/loading_c.html option 3, 2026-11-27): the town, blurred, sharpens
+   while the agents arrive; then the cover fades and the live town is underneath. town.js lifts it when the starting art is
+   decoded (10 s cap); the 15 s animation below is a last-resort safety if the script never runs. ---------- */
+.loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:16px;background:#8a8f9e;overflow:hidden;
+ transition:opacity .7s ease;animation:loaderSafety 0s 15s forwards}
+.loader::before{content:"";position:absolute;inset:-40px;background:var(--pv) center/cover;filter:blur(var(--b,14px)) saturate(.9) brightness(.92);transition:filter .4s}
+.loader.gone{opacity:0;pointer-events:none}
+@keyframes loaderSafety{to{opacity:0;visibility:hidden}}
+.lc-card{position:relative;max-width:100%;background:rgba(255,253,246,.94);border-radius:16px;padding:26px 30px 20px;box-shadow:0 10px 30px rgba(20,30,60,.22);color:#2a2d38}
+.lc-word{font:400 clamp(36px,6vw,60px)/1 Vollkorn,serif;margin:0}
+.lc-team{display:flex;gap:6px;justify-content:center;margin:20px 0 0;height:66px}
+.lc-team img{height:62px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.lc-team img.in{opacity:1;transform:none}
+.lc-cap{font:600 13px "Open Sans",sans-serif;letter-spacing:.04em;margin:12px 0 0;color:#4a4f5c}
+.lc-n{display:block;margin-top:2px;font-weight:400;font-variant-numeric:tabular-nums}
+@media (max-width:560px){ .lc-team{gap:3px;height:44px} .lc-team img{height:40px} .lc-card{padding:20px 16px 16px} }
+@media (prefers-reduced-motion:reduce){ .lc-team img{transform:none} .loader::before{transition:none} }
+/* a shop's outside link beside its badge (Templated → templated.email, new tab; Kaye, 2026-11-27) */
+.win.app .badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 18px 0}
+.win.app .badgerow .store{margin:0}
+.win.app .visit{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;font:700 13px "Open Sans",sans-serif;color:#0d1230;background:#7fe9e3;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.win.app .visit:hover,.win.app .visit:focus-visible{transform:translateY(-1px);box-shadow:0 4px 14px rgba(127,233,227,.45)}
+
+/* ---------- phone list: pop-out building cards (Kaye's pick B, memory/design/tiles_mock.html, 2026-11-27) ----------
+   Colours come from the page tokens, so light/dark follows the phone's own setting. */
+@media (max-width:979px){
+ .list{display:grid;grid-template-columns:minmax(0,1fr);gap:46px;padding:20px 14px 28px}
+ .list-head{margin-bottom:-12px}
+ .list-head h2{margin:0;font:400 26px Vollkorn,serif;color:var(--ink)}
+ .list-head p{margin:0;font-size:13px;color:var(--mute)}
+ .list .tile{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:block;position:relative;-webkit-tap-highlight-color:transparent;
+  border-radius:18px;padding:14px 144px 14px 16px;min-height:120px;color:var(--ink);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 20%,var(--card)),color-mix(in srgb,var(--c) 8%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));transition:transform .15s}
+ .list .tile:active{transform:scale(.98)}
+ .list .tile:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+ .list .tile img{position:absolute;right:4px;bottom:6px;width:140px;height:152px;   /* rises at most 40px: clear of the card above */
+  object-fit:contain;object-position:bottom;pointer-events:none;
+  filter:drop-shadow(0 6px 6px rgba(40,30,20,.22));transition:transform .2s}
+ .list .tile:hover img{transform:translateY(-3px) rotate(-1deg)}
+ .list .tile i{display:block;font:normal 700 11px "Open Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+ .list .tile b{display:block;margin:4px 0;font:400 21px/1.15 Vollkorn,serif}
+ .list .tile span{display:block;font-size:13px;line-height:1.4;color:var(--mute);overflow-wrap:anywhere}
+}
